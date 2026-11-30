@@ -1,4 +1,4 @@
-let blockColours = ["#ffc50a", "#ffd02a", "#ffdc2a", "#ffe32a", "#ffc32a"];
+let blockColours = ["#000000",];// "#202020", "#4c4c4b", "#828280", "#908f8b"];
 let eyes = [];
 let backgrounds = [];
 let currentBg = 0;
@@ -15,6 +15,8 @@ function setup() {
   let blocks = new BlockBackground(blockColours, gridSize, minSize);
   backgrounds.push(blocks);
   backgrounds.push(new NoiseBackground());
+  backgrounds.push(new RippleBackground(eyes));
+  backgrounds.push(new LavaBackground(eyes));
 
   // Assigning each eye with dedicated square of the block grid to spawn on
   let available = blocks.squares.slice();
