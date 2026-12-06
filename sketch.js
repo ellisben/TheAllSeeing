@@ -1,5 +1,8 @@
 let blockColours = ["#000000",];// "#202020", "#4c4c4b", "#828280", "#908f8b"];
 let eyes = [];
+let tracker;
+let showGazeLines = true;  // dotted lines from each eye to its subject
+let showLabels = true;      // red SUBJECT boxes
 let backgrounds = [];
 let currentBg = 0;
 let lastChange = 0;
@@ -41,6 +44,10 @@ function setup() {
     }
   }
 
+  // Webcam + body tracking
+  tracker = new Tracker();
+  tracker.start();
+
   // ASCII Settings
   textFont("monospace");
   textAlign(CENTER, CENTER);
@@ -59,7 +66,31 @@ function draw() {
   backgrounds[currentBg].update();
   backgrounds[currentBg].display();
 
+  tracker.update();
+
+  // Share the eyes between everyone in view: eye 0 -> person 0, eye 1 -> person 1, ...
+  // then back to person 0 again, so every person is always watched by at least one eye
+  let people = tracker.people;
   for (let i = 0; i < eyes.length; i++) {
-    eyes[i].display();
+    let e = eyes[i];
+
+    if (people.length > 0) {
+      let target = people[i % people.length];
+      e.lookAt(target.x, target.y, true);
+      if (showGazeLines) e.drawGaze(target);
+    } else {
+      e.wander(); // nobody detected: search around slowly
+    }
+    e.display();
+  }
+
+  if (showLabels) tracker.displayLabels();
+  tracker.displayDebug();
+}
+
+// Press D to show the webcam preview and tracked points
+function keyPressed() {
+  if (key === "d" || key === "D") {
+    tracker.debug = !tracker.debug;
   }
 }
