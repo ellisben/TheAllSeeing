@@ -15,7 +15,7 @@ let eyeCount = 6;
 
 // Canvas
 function setup() {
-  createCanvas(500, 700);
+  createCanvas(windowWidth, windowHeight);
 
 // Spawn eyes and noise field
   spawnEyes(); 
