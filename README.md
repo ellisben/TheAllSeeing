@@ -2,8 +2,7 @@
 
 A generative art piece created with p5.js and ML5 body tracking, commenting on concerns surrounding data privacy.
 
-
-![All-Seeing Thumbnail](TheAllSeeing.png)
+<img src="TheAllSeeing.png" width="50%" alt="The All Seeing">
 
 **Live page:** https://ellisben.github.io/TheAllSeeing/
 
