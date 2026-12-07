@@ -2,6 +2,8 @@
 // A field of particles that drift around according to Perlin noise.
 // Trails are left behind, faded in and out depending on tracker lock on time.
 
+// Adapted from "Easy Perlin noise flow fields" by Dobladov (2023): https://editor.p5js.org/dobladov/sketches/E_Zbo5GgM
+
 class NoiseField {
   constructor() {
     this.num = 2000; // Number of particles
